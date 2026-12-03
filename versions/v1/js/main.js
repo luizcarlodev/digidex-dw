@@ -15,17 +15,6 @@ const botaoAnterior = document.querySelector("#pagina-anterior");
 const botaoProxima = document.querySelector("#pagina-proxima");
 const textoPagina = document.querySelector("#pagina-atual");
 
-console.log(
-    bubbleSort(
-        [
-            { id: 3, name: "B" },
-            { id: 1, name: "C" },
-            { id: 2, name: "A" },
-        ],
-        "name",
-    ),
-);
-
 function bubbleSort(lista, campo) {
     const arr = [...lista]; // cópia, pra não mexer no original
 

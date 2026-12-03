@@ -72,14 +72,47 @@ async function mostrar(id) {
 
         idAtual = digimon.id;
         renderizarDetalhe(digimon);
-        btnAnterior.disabled = idAtual <= 1;
+        history.replaceState(null, "", `?id=${idAtual}`);
+        return true;
     } catch (erro) {
         console.error(erro);
         el("nome").textContent = "Não foi possível carregar este Digimon.";
+        return false;
     }
 }
 
-btnProximo.addEventListener("click", () => mostrar(idAtual + 1));
-btnAnterior.addEventListener("click", () => mostrar(idAtual - 1));
+let totalDigimons = 1000; // valor reserva, igual ao do index
 
+async function carregarTotal() {
+    try {
+        const resposta = await fetch(`${API_URL}?pageSize=1`);
+        const dados = await resposta.json();
+        totalDigimons = dados.pageable.totalElements ?? totalDigimons;
+    } catch (erro) {
+        console.error(erro);
+    }
+}
+
+function vizinho(id, passo) {
+    const novo = id + passo;
+
+    if (novo > totalDigimons) return 1;
+    if (novo < 1) return totalDigimons;
+    return novo;
+}
+
+async function navegar(passo) {
+    let id = idAtual;
+
+    for (let tentativa = 0; tentativa < 5; tentativa++) {
+        id = vizinho(id, passo);
+
+        if (await mostrar(id)) return;
+    }
+}
+
+btnProximo.addEventListener("click", () => navegar(1));
+btnAnterior.addEventListener("click", () => navegar(-1));
+
+carregarTotal();
 mostrar(idAtual);
