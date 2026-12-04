@@ -35,7 +35,12 @@
                                 placeholder="Buscar por nome ou ID..."
                             />
                         </form>
-                        <button id="btn-ordem">Ordenar por ID</button>
+                        <select id="ordem" aria-label="Ordenar Digimons">
+                            <option value="id">Ordenar por ID</option>
+                            <option value="name">Ordenar por nome</option>
+                            <option value="level">Ordenar por nível</option>
+                            <option value="release">Ordenar por release</option>
+                        </select>
                         <button id="btn-surpreenda" type="button">
                             Me surpreenda
                         </button>

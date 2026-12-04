@@ -9,7 +9,7 @@ let totalPaginas = 1;
 let totalDigimons = 1000;
 let termoBusca = "";
 let ordenarPor = "id";
-const btnOrdem = document.querySelector("#btn-ordem");
+const selectOrdem = document.querySelector("#ordem");
 
 const botaoAnterior = document.querySelector("#pagina-anterior");
 const botaoProxima = document.querySelector("#pagina-proxima");
@@ -256,9 +256,7 @@ async function sortearDigimon() {
 
 btnSurpreenda.addEventListener("click", sortearDigimon);
 
-btnOrdem.addEventListener("click", () => {
-    ordenarPor = ordenarPor === "id" ? "name" : "id";
-    btnOrdem.textContent =
-        ordenarPor === "id" ? "Ordenar por Nome" : "Ordenar por ID";
+selectOrdem.addEventListener("change", () => {
+    ordenarPor = selectOrdem.value;
     renderizarDigimons(fonteDigimons);
 });
